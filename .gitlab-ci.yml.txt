@@ -1,0 +1,13 @@
+stages:
+  - build
+  - test
+
+job1:
+  stage: build
+  script:
+    - echo "job1 started"
+
+job2:
+  stage: test
+  script:
+    - echo "job2 started"
