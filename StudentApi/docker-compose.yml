@@ -1,0 +1,30 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=Password@123#
+    ports:
+      - "1433:1433"
+    networks:
+      - studentnet
+
+  studentwebapi:
+    build:
+       context: ./StudentApi
+       dockerfile: Dockerfile
+    container_name: studentwebapi
+    ports:
+       - "5000:80"
+    depends_on:
+       - sqlserver
+    environment:
+       - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=StudentDb;User Id=sa;Password=Password@123#;TrustServerCertificate=True;
+    networks:
+        - studentnet
+
+
+networks:
+  studentnet:
+    driver: bridge
